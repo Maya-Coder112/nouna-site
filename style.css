@@ -836,7 +836,7 @@ h1, h2 { margin: 0; font-weight: 700; }
   height: 58px;
   margin: -29px 0 0 -29px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,249,240,0.72) 0%, rgba(255,249,240,0.34) 44%, rgba(255,249,240,0) 72%);
+  background: radial-gradient(circle, rgba(255,244,224,0.55) 0%, rgba(244,198,168,0.22) 42%, rgba(244,198,168,0) 70%);
   display: none;
   align-items: center;
   justify-content: center;
@@ -848,9 +848,9 @@ h1, h2 { margin: 0; font-weight: 700; }
 .tree-heart.on { display: flex; opacity: 1; transform: scale(1); }
 .tree-heart i {
   font-style: normal;
-  font-size: 27px;
+  font-size: 25px;
   line-height: 1;
-  color: #E08A46;
+  color: #E39B62;
   text-shadow: 0 0 3px rgba(255,255,255,0.95), 0 0 14px rgba(235,166,107,0.9), 0 1px 2px rgba(119,83,63,0.4);
   animation: heartPulse 2.4s ease-in-out infinite;
 }
@@ -1154,7 +1154,7 @@ h1, h2 { margin: 0; font-weight: 700; }
   font-size: 13.5px;
   font-weight: 700;
   color: #77533F;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   background: rgba(255,249,240,0.94);
   padding: 5px 12px 6px;
   border-radius: 999px;
@@ -1183,10 +1183,11 @@ h1, h2 { margin: 0; font-weight: 700; }
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
+.letter-head .lat { letter-spacing: 0.12em; }
 .letter-head {
   font-family: "Playfair Display", Georgia, serif;
   font-size: 13px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
   color: #B08965;
   text-align: center;
   padding-bottom: 14px;
@@ -1480,7 +1481,7 @@ h1, h2 { margin: 0; font-weight: 700; }
   font-weight: 500;
   fill: #F6E3BE;
   opacity: 0.92;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
 }
 
 /* صورة الهدية تملا الإطار المقوّس */
@@ -1495,3 +1496,15 @@ h1, h2 { margin: 0; font-weight: 700; }
   display: block;
 }
 .hero-photo.has-img { box-shadow: 0 26px 46px -26px rgba(119,83,63,0.6); }
+
+/* ---------------- ضبط الحروف العربية: ممنوع letter-spacing على العربي ---------------- */
+.photo-ph b,
+.flip-label,
+.moon-cap,
+.env-label,
+.letter-head,
+.lock-title,
+.btn,
+.seed-hint { letter-spacing: 0; }
+.memory-count { letter-spacing: 0.08em; }
+.letter-head .lat { letter-spacing: 0.12em; }

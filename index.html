@@ -219,8 +219,9 @@
         <svg class="tree-svg" id="treeSvg" viewBox="0 100 360 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <defs>
             <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#7A5638"/>
-              <stop offset="45%" stop-color="#9A7049"/>
+              <stop offset="0%" stop-color="#8A6440"/>
+              <stop offset="38%" stop-color="#B0895E"/>
+              <stop offset="72%" stop-color="#8B6544"/>
               <stop offset="100%" stop-color="#6B4A30"/>
             </linearGradient>
             <radialGradient id="soilGrad" cx="50%" cy="30%" r="70%">
@@ -228,8 +229,8 @@
               <stop offset="100%" stop-color="#8A6647"/>
             </radialGradient>
             <radialGradient id="leafGrad" cx="40%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#B6C08D"/>
-              <stop offset="100%" stop-color="#8B9A67"/>
+              <stop offset="0%" stop-color="#CFD3A9"/>
+              <stop offset="100%" stop-color="#9CAA76"/>
             </radialGradient>
             <radialGradient id="leafGold" cx="40%" cy="30%" r="70%">
               <stop offset="0%" stop-color="#E8C793"/>
@@ -251,26 +252,34 @@
           </g>
 
           <g id="treeG">
-            <path id="trunk" d="M180 398 C176 340 174 300 180 262" stroke="url(#trunkGrad)" stroke-width="0" stroke-linecap="round" fill="none"/>
+            <path id="trunk" d="M180 398 C176 342 175 302 180 268" stroke="url(#trunkGrad)" stroke-width="0" stroke-linecap="round" fill="none"/>
             <g id="branches" stroke="url(#trunkGrad)" stroke-linecap="round" fill="none" opacity="1">
-              <path id="br1" d="M180 330 C160 316 146 306 132 300" stroke-width="7"/>
-              <path id="br2" d="M180 330 C200 316 214 306 228 300" stroke-width="7"/>
-              <path id="br3" d="M180 292 C164 276 152 264 140 254" stroke-width="5.5"/>
-              <path id="br4" d="M180 292 C196 276 208 264 220 254" stroke-width="5.5"/>
-              <path id="br5" d="M180 268 C178 250 178 236 180 222" stroke-width="5"/>
-              <path id="br6" d="M180 300 C168 292 158 288 148 284" stroke-width="4"/>
-              <path id="br7" d="M180 300 C192 292 202 288 212 284" stroke-width="4"/>
+              <path id="br1" d="M180 332 C162 320 148 312 134 304" stroke-width="4.6"/>
+              <path id="br2" d="M180 332 C198 320 212 312 226 304" stroke-width="4.6"/>
+              <path id="br3" d="M180 296 C166 282 154 270 143 258" stroke-width="3.8"/>
+              <path id="br4" d="M180 296 C194 282 206 270 217 258" stroke-width="3.8"/>
+              <path id="br5" d="M180 272 C179 252 179 236 180 220" stroke-width="3.4"/>
+              <path id="br6" d="M180 308 C170 302 160 297 150 292" stroke-width="2.8"/>
+              <path id="br7" d="M180 308 C190 302 200 297 210 292" stroke-width="2.8"/>
             </g>
 
             <g id="leaves">
-              <ellipse cx="126" cy="288" rx="34" ry="26" fill="url(#leafGrad)"/>
-              <ellipse cx="234" cy="288" rx="34" ry="26" fill="url(#leafGrad)"/>
-              <ellipse cx="134" cy="244" rx="30" ry="24" fill="url(#leafGrad)"/>
-              <ellipse cx="226" cy="244" rx="30" ry="24" fill="url(#leafGrad)"/>
-              <ellipse cx="180" cy="206" rx="38" ry="30" fill="url(#leafGrad)"/>
-              <ellipse cx="150" cy="222" rx="26" ry="20" fill="#A3AF7C"/>
-              <ellipse cx="210" cy="222" rx="26" ry="20" fill="#A3AF7C"/>
-              <ellipse cx="180" cy="278" rx="30" ry="20" fill="#9AA878" opacity="0.7"/>
+              <ellipse cx="132" cy="296" rx="15" ry="9.5" fill="url(#leafGrad)"/>
+              <ellipse cx="228" cy="296" rx="15" ry="9.5" fill="url(#leafGrad)"/>
+              <ellipse cx="141" cy="250" rx="13.5" ry="8.5" fill="url(#leafGrad)"/>
+              <ellipse cx="219" cy="250" rx="13.5" ry="8.5" fill="url(#leafGrad)"/>
+              <ellipse cx="180" cy="212" rx="16" ry="10" fill="url(#leafGrad)"/>
+              <ellipse cx="152" cy="286" rx="12" ry="7.5" fill="url(#leafGrad)"/>
+              <ellipse cx="208" cy="286" rx="12" ry="7.5" fill="url(#leafGrad)"/>
+              <ellipse cx="164" cy="262" rx="11" ry="7" fill="url(#leafGrad)"/>
+              <ellipse cx="196" cy="262" rx="11" ry="7" fill="url(#leafGrad)"/>
+              <ellipse cx="166" cy="236" rx="10" ry="6.5" fill="url(#leafGrad)"/>
+              <ellipse cx="194" cy="236" rx="10" ry="6.5" fill="url(#leafGrad)"/>
+              <ellipse cx="180" cy="196" rx="11" ry="7" fill="#C6C9A0"/>
+              <ellipse cx="120" cy="306" rx="9" ry="5.5" fill="#A9B67F"/>
+              <ellipse cx="240" cy="306" rx="9" ry="5.5" fill="#A9B67F"/>
+              <ellipse cx="129" cy="240" rx="8.5" ry="5.5" fill="#A9B67F"/>
+              <ellipse cx="231" cy="240" rx="8.5" ry="5.5" fill="#A9B67F"/>
             </g>
           </g>
 
@@ -284,11 +293,11 @@
           <ellipse cx="177" cy="389" rx="2.6" ry="3.4" fill="#C9A57B" opacity="0.8"/>
         </svg>
 
-        <button class="tree-heart" data-heart="1" type="button" style="left:33.3%;top:61.2%" aria-label="ذكرى ١"><i>&#10084;</i></button>
-        <button class="tree-heart" data-heart="2" type="button" style="left:66.7%;top:61.2%" aria-label="ذكرى ٢"><i>&#10084;</i></button>
-        <button class="tree-heart" data-heart="3" type="button" style="left:35.6%;top:46.2%" aria-label="ذكرى ٣"><i>&#10084;</i></button>
-        <button class="tree-heart" data-heart="4" type="button" style="left:64.4%;top:46.2%" aria-label="ذكرى ٤"><i>&#10084;</i></button>
-        <button class="tree-heart" data-heart="5" type="button" style="left:50%;top:34.4%" aria-label="ذكرى ٥"><i>&#10084;</i></button>
+        <button class="tree-heart" data-heart="1" type="button" style="left:36.7%;top:60.6%" aria-label="ذكرى ١"><i>&#10084;</i></button>
+        <button class="tree-heart" data-heart="2" type="button" style="left:63.3%;top:60.6%" aria-label="ذكرى ٢"><i>&#10084;</i></button>
+        <button class="tree-heart" data-heart="3" type="button" style="left:39.7%;top:45.6%" aria-label="ذكرى ٣"><i>&#10084;</i></button>
+        <button class="tree-heart" data-heart="4" type="button" style="left:60.3%;top:45.6%" aria-label="ذكرى ٤"><i>&#10084;</i></button>
+        <button class="tree-heart" data-heart="5" type="button" style="left:50%;top:33.7%" aria-label="ذكرى ٥"><i>&#10084;</i></button>
       </div>
 
       <div class="seed-hint" id="seedHint">دوسي على البذرة</div>
@@ -336,31 +345,36 @@
           <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
             <defs>
               <linearGradient id="trunkGrad2" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#7A5638"/>
-                <stop offset="45%" stop-color="#9A7049"/>
+                <stop offset="0%" stop-color="#8A6440"/>
+                <stop offset="38%" stop-color="#B0895E"/>
+                <stop offset="72%" stop-color="#8B6544"/>
                 <stop offset="100%" stop-color="#6B4A30"/>
               </linearGradient>
               <radialGradient id="leafGrad2" cx="40%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#B6C08D"/>
-                <stop offset="100%" stop-color="#8B9A67"/>
+                <stop offset="0%" stop-color="#CFD3A9"/>
+                <stop offset="100%" stop-color="#9CAA76"/>
               </radialGradient>
             </defs>
-            <ellipse cx="100" cy="288" rx="70" ry="9" fill="#D9C6A6" opacity="0.5"/>
-            <path d="M100 288 C98 240 97 210 100 176" stroke="url(#trunkGrad2)" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <ellipse cx="100" cy="288" rx="62" ry="8" fill="#D9C6A6" opacity="0.5"/>
+            <path d="M100 288 C98 240 97 210 100 172" stroke="url(#trunkGrad2)" stroke-width="8" stroke-linecap="round" fill="none"/>
             <g stroke="url(#trunkGrad2)" stroke-linecap="round" fill="none">
-              <path d="M100 232 C86 222 76 214 66 208" stroke-width="6"/>
-              <path d="M100 232 C114 222 124 214 134 208" stroke-width="6"/>
-              <path d="M100 196 C90 184 82 176 74 170" stroke-width="5"/>
-              <path d="M100 196 C110 184 118 176 126 170" stroke-width="5"/>
-              <path d="M100 180 C99 166 99 156 100 146" stroke-width="4.5"/>
+              <path d="M100 234 C88 224 78 216 68 208" stroke-width="4"/>
+              <path d="M100 234 C112 224 122 216 132 208" stroke-width="4"/>
+              <path d="M100 198 C91 186 83 178 75 172" stroke-width="3.2"/>
+              <path d="M100 198 C109 186 117 178 125 172" stroke-width="3.2"/>
+              <path d="M100 180 C99 164 99 154 100 142" stroke-width="2.8"/>
             </g>
             <g>
-              <ellipse cx="62" cy="198" rx="26" ry="20" fill="url(#leafGrad2)"/>
-              <ellipse cx="138" cy="198" rx="26" ry="20" fill="url(#leafGrad2)"/>
-              <ellipse cx="72" cy="160" rx="23" ry="18" fill="url(#leafGrad2)"/>
-              <ellipse cx="128" cy="160" rx="23" ry="18" fill="url(#leafGrad2)"/>
-              <ellipse cx="100" cy="132" rx="29" ry="23" fill="url(#leafGrad2)"/>
-              <ellipse cx="100" cy="168" rx="34" ry="23" fill="#D8AD72" opacity="0.45"/>
+              <ellipse cx="66" cy="200" rx="13" ry="8" fill="url(#leafGrad2)"/>
+              <ellipse cx="134" cy="200" rx="13" ry="8" fill="url(#leafGrad2)"/>
+              <ellipse cx="75" cy="166" rx="12" ry="7.5" fill="url(#leafGrad2)"/>
+              <ellipse cx="125" cy="166" rx="12" ry="7.5" fill="url(#leafGrad2)"/>
+              <ellipse cx="100" cy="136" rx="14" ry="8.5" fill="url(#leafGrad2)"/>
+              <ellipse cx="84" cy="192" rx="10" ry="6" fill="url(#leafGrad2)"/>
+              <ellipse cx="116" cy="192" rx="10" ry="6" fill="url(#leafGrad2)"/>
+              <ellipse cx="88" cy="152" rx="9" ry="5.5" fill="url(#leafGrad2)"/>
+              <ellipse cx="112" cy="152" rx="9" ry="5.5" fill="url(#leafGrad2)"/>
+              <ellipse cx="100" cy="122" rx="9" ry="5.5" fill="#C6C9A0"/>
             </g>
           </svg>
         </div>
@@ -401,12 +415,12 @@
             <span class="env-mini-front"></span>
             <span class="env-mini-flap"></span>
           </span>
-          <span class="env-label" dir="ltr">Letter ليكي &#128140;</span>
+          <span class="env-label" dir="ltr"><span class="lat">Letter</span> ليكي &#128140;</span>
         </button>
       </div>
 
       <div class="letter-paper" id="letterPaper" aria-hidden="true">
-        <div class="letter-head" dir="ltr">Letter ليكي &#128140;</div>
+        <div class="letter-head" dir="ltr"><span class="lat">Letter</span> ليكي &#128140;</div>
         <div class="letter-text" id="letterText"></div>
         <div class="letter-end" id="letterEnd"></div>
       </div>
