@@ -423,7 +423,7 @@
   var haloPath, moonHalo, moonG, moonPhoto, moonPhotoWrap, moonPhotoPh;
   var lineEl, btnEl;
 
-  var state = { step: 0, busy: false, done: false, armAngle: 0, lift: 0 };
+  var state = { step: 0, busy: false, done: false, armAngle: 0, lift: 0, mx: 30, my: 420 };
   var moonCaption = null;
   var timers = [];
   var gen = 0;
@@ -435,6 +435,8 @@
   function after(ms, fn) { timers.push(later(fn, ms)); }
 
   function setMan(x, y) {
+    state.mx = x;
+    state.my = y;
     man.setAttribute("transform", "translate(" + x.toFixed(1) + "," + y.toFixed(1) + ")");
   }
 
@@ -447,6 +449,99 @@
     armF.setAttribute("transform", "rotate(" + f.toFixed(1) + " 0 -54)");
     armB.setAttribute("transform", "rotate(" + b.toFixed(1) + " 0 -54)");
     manBody.setAttribute("transform", "translate(0 " + (bob || 0).toFixed(2) + ") rotate(" + (slouch || 0).toFixed(1) + " 0 -34)");
+  }
+
+  /* ---------- طلوع بيتعب فيه (لوب) ---------- */
+  var loopTok = 0, looping = false, loopStep = 0, loopFade = 1;
+
+  function effortPose(t, lean) {
+    /* رفع رجل ووضعها بالتبادل + ميل الجسم */
+    var ph = t * Math.PI * 2;
+    var liftF = Math.max(0, Math.sin(ph));
+    var liftB = Math.max(0, -Math.sin(ph));
+    legF.setAttribute("transform", "rotate(" + (36 * liftF).toFixed(1) + " 0 -34)");
+    legB.setAttribute("transform", "rotate(" + (-30 * liftB).toFixed(1) + " 0 -34)");
+    armLineF.setAttribute("x2", "-11");
+    armLineF.setAttribute("y2", "-38");
+    armLineB.setAttribute("x2", "11");
+    armLineB.setAttribute("y2", "-38");
+    armF.setAttribute("transform", "rotate(" + (-16 * liftF + 10 * liftB).toFixed(1) + " 0 -54)");
+    armB.setAttribute("transform", "rotate(" + (16 * liftB - 10 * liftF).toFixed(1) + " 0 -54)");
+    var heave = -Math.abs(Math.sin(ph)) * 3.2 + 1.6;
+    manBody.setAttribute("transform", "translate(0 " + heave.toFixed(2) + ") rotate(" + (lean || 0).toFixed(1) + " 0 -34)");
+  }
+
+  function loopStepTo(i, tok, done) {
+    if (tok !== loopTok || state.busy || state.done) { return; }
+    var from = POS[i - 1], to = POS[i];
+    var dur = 1320;
+    tween(dur, function (t) {
+      if (tok !== loopTok || state.busy || state.done) { return; }
+      var e = easeInOut(t);
+      setMan(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e);
+      effortPose(t, 7 + i * 1.2);
+    }, function () {
+      if (tok !== loopTok || state.busy || state.done) { return; }
+      loopStep = i;
+      for (var j = 0; j < treads.length; j++) {
+        var ti = parseInt(treads[j].getAttribute("data-tread"), 10);
+        if (ti <= i && ti > state.step) { treads[j].setAttribute("opacity", "0.42"); }
+      }
+      if (i >= 2) { addSweat(); }
+      later(function () { done(); }, 260);
+    });
+  }
+
+  function loopClimb(tok) {
+    if (tok !== loopTok || state.busy || state.done) { return; }
+    if (loopStep >= 4) {
+      later(function () {
+        if (tok !== loopTok || state.busy || state.done) { return; }
+        /* يوصل، ياخد نفسه، ويرجع يبدأ من تحت */
+        tween(420, function (t) { loopFade = 1 - t; man.setAttribute("opacity", String(loopFade)); },
+          function () {
+            if (tok !== loopTok) { return; }
+            loopStep = state.step;
+            for (var k = 0; k < treads.length; k++) {
+              var tk = parseInt(treads[k].getAttribute("data-tread"), 10);
+              if (tk > state.step) { treads[k].setAttribute("opacity", "0.12"); }
+            }
+            setMan(POS[state.step].x, POS[state.step].y);
+            tween(420, function (t) { man.setAttribute("opacity", String(t)); }, function () {
+              if (tok !== loopTok || state.busy || state.done) { return; }
+              loopClimb(tok);
+            });
+          });
+      }, 900);
+      return;
+    }
+    loopStepTo(loopStep + 1, tok, function () { loopClimb(tok); });
+  }
+
+  function startIdle() {
+    if (looping || state.busy || state.done) { return; }
+    looping = true;
+    loopTok++;
+    loopStep = state.step;
+    man.setAttribute("opacity", "1");
+    loopClimb(loopTok);
+  }
+
+  function stopIdle(settle, cb) {
+    if (!looping) { if (cb) { cb(); } return; }
+    looping = false;
+    loopTok++;
+    man.setAttribute("opacity", "1");
+    if (!settle) { if (cb) { cb(); } return; }
+    var from = { x: state.mx, y: state.my };
+    var to = POS[state.step];
+    tween(300, function (t) {
+      var e = easeOutCubic(t);
+      setMan(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e);
+    }, function () {
+      pose(0, 0, 0, state.step * 1.6, state.armAngle);
+      if (cb) { cb(); }
+    });
   }
 
   function walkTo(target, done) {
@@ -532,15 +627,19 @@
 
   function arriveAt(n) {
     state.step = n;
+    state.busy = false;
     lightStep(n);
     var copy = S.text.stairs[n - 1];
     showLine(copy.line);
     if (n >= 2) { addSweat(); }
     after(760, function () { showButton(copy.btn); });
+    after(900, function () { startIdle(); });
   }
 
   function climb(n) {
     if (state.busy || state.done) { return; }
+    stopIdle(false);
+    state.busy = true;
     hideButton();
     lineEl.classList.remove("show");
     /* الدرجة الجاية تبدأ تضيء قبل ما يوصلها */
@@ -550,12 +649,14 @@
       }
     }
     after(240, function () {
+      state.busy = false;
       walkTo(n, function () { arriveAt(n); });
     });
   }
 
   function moonSequence() {
     if (state.done) { return; }
+    stopIdle(false);
     state.done = true;
     hideButton();
     lineEl.classList.remove("show");
@@ -626,6 +727,8 @@
 
   function reset() {
     gen++;
+    looping = false;
+    loopTok++;
     clearTimers();
     state.step = 0;
     state.busy = false;
@@ -659,6 +762,7 @@
 
   function enter() {
     reset();
+    after(900, function () { startIdle(); });
     after(700, function () { climb(1); });
   }
 
@@ -701,7 +805,7 @@
           pose(0, 0, 0, i * 1.6, 0);
           lightStep(i);
         }
-        if (n > 0) { arriveAt(n); }
+        if (n > 0) { arriveAt(n); } else { startIdle(); }
       },
       moon: function () {
         state.step = 4;
