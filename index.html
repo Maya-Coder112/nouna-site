@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#F3E7D3" />
+<meta name="format-detection" content="telephone=no" />
+<title>NOUNA — A LITTLE WORLD MADE FOR YOU</title>
+<meta name="description" content="كل تفصيلة هنا بتفكرني بيكي يا نونا ❤️" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ مؤشر التحميل ============ -->
+<div class="loader" id="loader">
+  <div class="loader-heart">&#10084;</div>
+  <div class="loader-word">NOUNA</div>
+  <div class="loader-bar"><i></i></div>
+</div>
+
+<div class="stage" id="stage">
+
+  <!-- ============================================================
+       1 — صورة الهدية والرسالة السرية
+       ============================================================ -->
+  <section class="scene" id="scene-hero">
+    <div class="scene-inner hero-inner">
+      <div class="brand">
+        <div class="brand-en">NOUNA</div>
+        <div class="brand-sub">A LITTLE WORLD MADE FOR YOU</div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-glow"></div>
+        <span class="sparkles" id="heroSparkles"></span>
+        <button class="hero-photo photo-frame" data-photo="hero" id="heroPhoto" type="button" aria-label="افتحي الرسالة"></button>
+        <div class="hero-shadow"></div>
+      </div>
+
+      <div class="brand-line">كل تفصيلة هنا بتفكرني بيكي يا نونا &#10084;</div>
+      <div class="hero-hint" id="heroHint"><i class="hint-dot"></i> دوسي على الصورة</div>
+    </div>
+
+    <div class="letter-overlay" id="letterOverlay" aria-hidden="true">
+      <div class="env">
+        <div class="env-back"></div>
+        <div class="env-sheet">
+          <i class="env-fold"></i>
+          <i class="env-fold"></i>
+          <i class="env-fold"></i>
+        </div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2 — كلمة المرور
+       ============================================================ -->
+  <section class="scene" id="scene-lock">
+    <div class="scene-inner lock-inner">
+      <div class="paper-card">
+        <div class="paper-seal">&#10084;</div>
+        <h1 class="lock-title">استني يا نونا... دي رسالة مخصوص ليكي &#10084;</h1>
+        <p class="lock-sub">بس قبل ما تدخلي عالمك الصغير، لازم تثبتي إنك صاحبة السر ده.</p>
+
+        <form class="lock-form" id="lockForm" autocomplete="off" novalidate>
+          <label class="lock-field">
+            <span>السنين</span>
+            <input id="fYear" type="text" inputmode="numeric" maxlength="4" dir="ltr" autocomplete="off" />
+          </label>
+          <label class="lock-field">
+            <span>الشهور</span>
+            <input id="fMonth" type="text" inputmode="numeric" maxlength="2" dir="ltr" autocomplete="off" />
+          </label>
+          <label class="lock-field">
+            <span>الأيام</span>
+            <input id="fDay" type="text" inputmode="numeric" maxlength="2" dir="ltr" autocomplete="off" />
+          </label>
+        </form>
+
+        <button class="btn btn-primary" id="lockBtn" type="button">افتحي رسالتك يا نونا</button>
+        <p class="lock-error" id="lockError">لأ يا نونا، حاولي تاني.. السر لسه مستخبي &#10084;</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3 — المطر الوردي والصورة في البستان
+       ============================================================ -->
+  <section class="scene" id="scene-garden">
+    <div class="garden-sky"></div>
+    <div class="garden-far" aria-hidden="true">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice">
+        <path d="M-10 200 L-10 150 Q40 110 90 150 Q140 100 200 150 Q260 105 320 150 Q370 115 410 150 L410 200 Z" fill="#DCE0C4" opacity="0.55"/>
+        <path d="M-10 200 L-10 172 Q60 140 130 172 Q200 138 270 172 Q340 142 410 172 L410 200 Z" fill="#C9D0AC" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="petals" id="petals" aria-hidden="true"></div>
+
+    <div class="scene-inner garden-inner">
+      <div class="garden-frame">
+        <div class="garden-photo photo-frame" data-photo="garden" id="gardenPhoto"></div>
+        <div class="garden-vignette"></div>
+        <div class="garden-caption">مستنياكي يا نونا... ومش هسيبك أبدًا &#10084;</div>
+      </div>
+      <button class="btn btn-heart" id="gardenNext" type="button">بحبك &#10084;</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4 — السلم والقمر
+       ============================================================ -->
+  <section class="scene" id="scene-stairs">
+    <div class="night-sky"></div>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+
+    <div class="scene-inner stairs-inner">
+      <div class="stairs-stage">
+        <svg class="stairs-svg" id="stairsSvg" viewBox="0 0 360 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <radialGradient id="moonGrad" cx="38%" cy="32%" r="72%">
+              <stop offset="0%" stop-color="#FFF6E2"/>
+              <stop offset="55%" stop-color="#F6E3BE"/>
+              <stop offset="100%" stop-color="#DCC08B"/>
+            </radialGradient>
+            <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F7D9A2" stop-opacity="0.85"/>
+              <stop offset="55%" stop-color="#E9B978" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#E9B978" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="stepGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4A3527"/>
+              <stop offset="100%" stop-color="#2A1C13"/>
+            </linearGradient>
+            <linearGradient id="stepLit" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F2C98C"/>
+              <stop offset="100%" stop-color="#A9763F"/>
+            </linearGradient>
+            <linearGradient id="stairHalo" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#E9B978" stop-opacity="0.1"/>
+              <stop offset="60%" stop-color="#E9B978" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#E9B978" stop-opacity="0.12"/>
+            </linearGradient>
+            <clipPath id="moonClip"><circle cx="272" cy="140" r="56"/></clipPath>
+          </defs>
+
+          <g id="moonG">
+            <circle class="moon-halo" cx="272" cy="140" r="104" fill="url(#haloGrad)" opacity="0.35"/>
+            <circle class="moon-body" cx="272" cy="140" r="62" fill="url(#moonGrad)"/>
+            <circle class="moon-shade" cx="290" cy="122" r="11" fill="#E3C89A" opacity="0.45"/>
+            <circle class="moon-shade" cx="256" cy="158" r="7" fill="#E3C89A" opacity="0.35"/>
+            <circle class="moon-shade" cx="276" cy="172" r="4.5" fill="#E3C89A" opacity="0.3"/>
+
+            <g id="moonPhotoWrap" opacity="0">
+              <image id="moonPhoto" x="208" y="76" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#moonClip)"/>
+              <circle cx="272" cy="140" r="56" fill="none" stroke="#FFF6E2" stroke-width="2" opacity="0.6"/>
+            </g>
+            <g id="moonPhotoPh" opacity="0">
+              <circle cx="272" cy="140" r="46" fill="none" stroke="#B08A57" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.8"/>
+              <text x="272" y="144" text-anchor="middle" font-size="11" fill="#8A6538" font-family="monospace">nona_moon.jpg</text>
+            </g>
+          </g>
+
+          <g id="moonCaption" opacity="0">
+            <text class="moon-cap" x="176" y="206" text-anchor="middle" direction="rtl">دي كل الصور اللي عندي...</text>
+            <text class="moon-cap" x="176" y="222" text-anchor="middle" direction="rtl">بس انتي شمسي وقمري.</text>
+          </g>
+
+          <path id="stairHaloPath" d="M18 400 L18 398 L100 398 L100 362 L180 362 L180 326 L260 326 L260 290 L332 290 L332 420 L18 420 Z"
+                fill="none" stroke="url(#stairHalo)" stroke-width="6" opacity="0" stroke-linejoin="round"/>
+
+          <rect class="step" data-step="4" x="260" y="290" width="72" height="130" rx="4" fill="url(#stepGrad)"/>
+          <rect class="step" data-step="3" x="180" y="326" width="80" height="94" rx="4" fill="url(#stepGrad)"/>
+          <rect class="step" data-step="2" x="100" y="362" width="80" height="58" rx="4" fill="url(#stepGrad)"/>
+          <rect class="step" data-step="1" x="20" y="398" width="80" height="22" rx="4" fill="url(#stepGrad)"/>
+
+          <rect class="tread" data-tread="1" x="20" y="398" width="80" height="3.5" fill="#F2C98C" opacity="0.12"/>
+          <rect class="tread" data-tread="2" x="100" y="362" width="80" height="3.5" fill="#F2C98C" opacity="0.12"/>
+          <rect class="tread" data-tread="3" x="180" y="326" width="80" height="3.5" fill="#F2C98C" opacity="0.12"/>
+          <rect class="tread" data-tread="4" x="260" y="290" width="72" height="3.5" fill="#F2C98C" opacity="0.12"/>
+
+          <g id="man" transform="translate(30,420)">
+            <g id="manBody">
+              <g id="manLegF"><line x1="0" y1="-34" x2="-7" y2="0" stroke="#F6E3BE" stroke-width="4" stroke-linecap="round"/></g>
+              <g id="manLegB"><line x1="0" y1="-34" x2="7" y2="0" stroke="#E8D2AB" stroke-width="4" stroke-linecap="round" opacity="0.85"/></g>
+              <line id="manTorso" x1="0" y1="-34" x2="0" y2="-58" stroke="#F6E3BE" stroke-width="4" stroke-linecap="round"/>
+              <g id="manArmB"><line id="armLineB" x1="0" y1="-54" x2="11" y2="-38" stroke="#E8D2AB" stroke-width="3.4" stroke-linecap="round"/></g>
+              <g id="manArmF"><line id="armLineF" x1="0" y1="-54" x2="-11" y2="-38" stroke="#F6E3BE" stroke-width="3.4" stroke-linecap="round"/></g>
+              <circle id="manHead" cx="0" cy="-68" r="9.5" fill="#F6E3BE"/>
+            </g>
+            <g id="sweat" opacity="0"></g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="stairs-text">
+        <p class="stairs-line" id="stairsLine"></p>
+        <button class="btn btn-heart is-hidden" id="stairsBtn" type="button">بحبك</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5 — البذرة والشجرة
+       ============================================================ -->
+  <section class="scene" id="scene-seed">
+    <div class="scene-inner seed-inner">
+      <div class="seed-copy">
+        <p class="seed-line">عارفة يا نونا؟ حتى أجمل الحاجات في الدنيا بدأت بحاجة صغيرة...</p>
+        <p class="seed-line seed-line-2">ودي بذرة صغيرة جايبها ليكي، عشان تكبر وتفضل تفكرني بيكي.</p>
+      </div>
+
+      <div class="tree-stage" id="treeStage">
+        <svg class="tree-svg" id="treeSvg" viewBox="0 100 360 320" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#7A5638"/>
+              <stop offset="45%" stop-color="#9A7049"/>
+              <stop offset="100%" stop-color="#6B4A30"/>
+            </linearGradient>
+            <radialGradient id="soilGrad" cx="50%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#B08965"/>
+              <stop offset="100%" stop-color="#8A6647"/>
+            </radialGradient>
+            <radialGradient id="leafGrad" cx="40%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#B6C08D"/>
+              <stop offset="100%" stop-color="#8B9A67"/>
+            </radialGradient>
+            <radialGradient id="leafGold" cx="40%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#E8C793"/>
+              <stop offset="100%" stop-color="#D8AD72"/>
+            </radialGradient>
+            <radialGradient id="treeHeartGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F7D9A2" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#F7D9A2" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <ellipse cx="180" cy="404" rx="120" ry="14" fill="#D9C6A6" opacity="0.55"/>
+          <ellipse cx="180" cy="400" rx="86" ry="18" fill="url(#soilGrad)"/>
+
+          <g id="sproutG" opacity="0" transform="translate(180,398)">
+            <path id="sproutLeafL" d="M0 0 C-4 -14 -14 -18 -18 -16 C-16 -8 -8 0 0 0 Z" fill="#8B9A67"/>
+            <path id="sproutLeafR" d="M0 0 C4 -14 14 -18 18 -16 C16 -8 8 0 0 0 Z" fill="#A3AF7C"/>
+            <line id="sproutStem" x1="0" y1="0" x2="0" y2="-16" stroke="#7E8C5F" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <g id="treeG">
+            <path id="trunk" d="M180 398 C176 340 174 300 180 262" stroke="url(#trunkGrad)" stroke-width="0" stroke-linecap="round" fill="none"/>
+            <g id="branches" stroke="url(#trunkGrad)" stroke-linecap="round" fill="none" opacity="1">
+              <path id="br1" d="M180 330 C160 316 146 306 132 300" stroke-width="7"/>
+              <path id="br2" d="M180 330 C200 316 214 306 228 300" stroke-width="7"/>
+              <path id="br3" d="M180 292 C164 276 152 264 140 254" stroke-width="5.5"/>
+              <path id="br4" d="M180 292 C196 276 208 264 220 254" stroke-width="5.5"/>
+              <path id="br5" d="M180 268 C178 250 178 236 180 222" stroke-width="5"/>
+              <path id="br6" d="M180 300 C168 292 158 288 148 284" stroke-width="4"/>
+              <path id="br7" d="M180 300 C192 292 202 288 212 284" stroke-width="4"/>
+            </g>
+
+            <g id="leaves">
+              <ellipse cx="126" cy="288" rx="34" ry="26" fill="url(#leafGrad)"/>
+              <ellipse cx="234" cy="288" rx="34" ry="26" fill="url(#leafGrad)"/>
+              <ellipse cx="134" cy="244" rx="30" ry="24" fill="url(#leafGrad)"/>
+              <ellipse cx="226" cy="244" rx="30" ry="24" fill="url(#leafGrad)"/>
+              <ellipse cx="180" cy="206" rx="38" ry="30" fill="url(#leafGrad)"/>
+              <ellipse cx="150" cy="222" rx="26" ry="20" fill="#A3AF7C"/>
+              <ellipse cx="210" cy="222" rx="26" ry="20" fill="#A3AF7C"/>
+              <ellipse cx="180" cy="278" rx="30" ry="20" fill="#9AA878" opacity="0.7"/>
+            </g>
+          </g>
+
+          <g id="treeHeart" opacity="0">
+            <circle cx="180" cy="252" r="52" fill="url(#treeHeartGlow)"/>
+            <path d="M180 282 C180 282 148 262 148 240 C148 228 158 220 169 220 C175 220 179 223 180 227 C181 223 185 220 191 220 C202 220 212 228 212 240 C212 262 180 282 180 282 Z"
+                  fill="#E9A66B" opacity="0.9"/>
+          </g>
+
+          <circle id="seed" cx="180" cy="392" r="8" fill="#77533F"/>
+          <ellipse cx="177" cy="389" rx="2.6" ry="3.4" fill="#C9A57B" opacity="0.8"/>
+        </svg>
+
+        <button class="tree-heart" data-heart="1" type="button" style="left:33.3%;top:61.2%" aria-label="ذكرى ١"><i>&#10084;</i></button>
+        <button class="tree-heart" data-heart="2" type="button" style="left:66.7%;top:61.2%" aria-label="ذكرى ٢"><i>&#10084;</i></button>
+        <button class="tree-heart" data-heart="3" type="button" style="left:35.6%;top:46.2%" aria-label="ذكرى ٣"><i>&#10084;</i></button>
+        <button class="tree-heart" data-heart="4" type="button" style="left:64.4%;top:46.2%" aria-label="ذكرى ٤"><i>&#10084;</i></button>
+        <button class="tree-heart" data-heart="5" type="button" style="left:50%;top:34.4%" aria-label="ذكرى ٥"><i>&#10084;</i></button>
+      </div>
+
+      <div class="seed-hint" id="seedHint">دوسي على البذرة</div>
+    </div>
+
+    <div class="memory-view" id="memoryView" aria-hidden="true">
+      <div class="memory-card">
+        <div class="memory-frame photo-frame" data-photo="memory-1" id="memoryPhoto"></div>
+        <div class="memory-caption" id="memoryCaption"></div>
+        <div class="memory-count" id="memoryCount"></div>
+        <button class="btn btn-ghost" id="memoryBack" type="button">رجوع للشجرة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6 — الشجرة وعداد الوقت
+       ============================================================ -->
+  <section class="scene" id="scene-clock">
+    <div class="scene-inner clock-inner">
+      <div class="clock-body">
+        <div class="clock-col">
+          <h2 class="clock-title">من يوم ما بدأ حكايتنا &#10084;</h2>
+          <div class="flip-clock" id="flipClock">
+            <div class="flip-group">
+              <div class="flip-cards" data-group="days"></div>
+              <div class="flip-label">يوم</div>
+            </div>
+            <div class="flip-group">
+              <div class="flip-cards" data-group="hours"></div>
+              <div class="flip-label">ساعة</div>
+            </div>
+            <div class="flip-group">
+              <div class="flip-cards" data-group="minutes"></div>
+              <div class="flip-label">دقيقة</div>
+            </div>
+            <div class="flip-group">
+              <div class="flip-cards" data-group="seconds"></div>
+              <div class="flip-label">ثانية</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="clock-tree">
+          <svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="trunkGrad2" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#7A5638"/>
+                <stop offset="45%" stop-color="#9A7049"/>
+                <stop offset="100%" stop-color="#6B4A30"/>
+              </linearGradient>
+              <radialGradient id="leafGrad2" cx="40%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#B6C08D"/>
+                <stop offset="100%" stop-color="#8B9A67"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="100" cy="288" rx="70" ry="9" fill="#D9C6A6" opacity="0.5"/>
+            <path d="M100 288 C98 240 97 210 100 176" stroke="url(#trunkGrad2)" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <g stroke="url(#trunkGrad2)" stroke-linecap="round" fill="none">
+              <path d="M100 232 C86 222 76 214 66 208" stroke-width="6"/>
+              <path d="M100 232 C114 222 124 214 134 208" stroke-width="6"/>
+              <path d="M100 196 C90 184 82 176 74 170" stroke-width="5"/>
+              <path d="M100 196 C110 184 118 176 126 170" stroke-width="5"/>
+              <path d="M100 180 C99 166 99 156 100 146" stroke-width="4.5"/>
+            </g>
+            <g>
+              <ellipse cx="62" cy="198" rx="26" ry="20" fill="url(#leafGrad2)"/>
+              <ellipse cx="138" cy="198" rx="26" ry="20" fill="url(#leafGrad2)"/>
+              <ellipse cx="72" cy="160" rx="23" ry="18" fill="url(#leafGrad2)"/>
+              <ellipse cx="128" cy="160" rx="23" ry="18" fill="url(#leafGrad2)"/>
+              <ellipse cx="100" cy="132" rx="29" ry="23" fill="url(#leafGrad2)"/>
+              <ellipse cx="100" cy="168" rx="34" ry="23" fill="#D8AD72" opacity="0.45"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <button class="btn btn-heart is-hidden" id="clockNext" type="button">بحبك يا نونا &#10084;</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       7 — الخطاب الأخير
+       ============================================================ -->
+  <section class="scene" id="scene-letter">
+    <div class="stars stars-soft" id="stars2" aria-hidden="true"></div>
+
+    <div class="scene-inner letter-inner">
+      <div class="heart3d" id="heart3d">
+        <div class="heart-glow"></div>
+        <svg class="heart-shape" viewBox="0 0 200 180" aria-hidden="true">
+          <defs>
+            <linearGradient id="heartGrad" x1="0" y1="0" x2="0.35" y2="1">
+              <stop offset="0%" stop-color="#FBE2CB"/>
+              <stop offset="46%" stop-color="#EFB183"/>
+              <stop offset="100%" stop-color="#C4844F"/>
+            </linearGradient>
+            <radialGradient id="heartShine" cx="34%" cy="24%" r="56%">
+              <stop offset="0%" stop-color="#FFF7EC" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#FFF7EC" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path d="M100 176 C100 176 6 112 6 54 C6 24 28 6 54 6 C76 6 92 18 100 32 C108 18 124 6 146 6 C172 6 194 24 194 54 C194 112 100 176 100 176 Z" fill="url(#heartGrad)"/>
+          <path d="M100 176 C100 176 6 112 6 54 C6 24 28 6 54 6 C76 6 92 18 100 32 C108 18 124 6 146 6 C172 6 194 24 194 54 C194 112 100 176 100 176 Z" fill="url(#heartShine)"/>
+        </svg>
+        <button class="envelope-btn" id="envelopeBtn" type="button" aria-label="افتحي الخطاب">
+          <span class="env-mini">
+            <span class="env-mini-back"></span>
+            <span class="env-mini-paper"></span>
+            <span class="env-mini-front"></span>
+            <span class="env-mini-flap"></span>
+          </span>
+          <span class="env-label" dir="ltr">Letter ليكي &#128140;</span>
+        </button>
+      </div>
+
+      <div class="letter-paper" id="letterPaper" aria-hidden="true">
+        <div class="letter-head" dir="ltr">Letter ليكي &#128140;</div>
+        <div class="letter-text" id="letterText"></div>
+        <div class="letter-end" id="letterEnd"></div>
+      </div>
+
+      <button class="btn btn-ghost is-hidden" id="replayBtn" type="button">نعيدها من الأول &#10084;</button>
+    </div>
+  </section>
+
+</div>
+
+<div class="veil" id="veil"></div>
+
+<audio id="bgMusic" loop preload="auto"></audio>
+
+<button class="music-btn" id="musicBtn" type="button" aria-label="إسكات الموسيقى" aria-pressed="false">
+  <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6h3.1L12 5.6v12.8L7.1 14.4H4z"/><path d="M15.7 9.3a3.9 3.9 0 0 1 0 5.4"/><path d="M18.1 6.9a7.2 7.2 0 0 1 0 10.2"/></svg>
+  <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.6h3.1L12 5.6v12.8L7.1 14.4H4z"/><path d="M16.1 9.9l4.4 4.2M20.5 9.9L16.1 14.1"/></svg>
+</button>
+
+<noscript>
+  <div style="position:fixed;inset:0;background:#F3E7D3;color:#77533F;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:Tahoma,sans-serif;z-index:9999">
+    افتحي الموقع من متصفح بيدعم الجافاسكريبت يا نونا ❤️
+  </div>
+</noscript>
+
+<script src="settings.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
